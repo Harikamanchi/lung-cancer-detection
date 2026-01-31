@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: url('https://marketplace.canva.com/EAE3IfDVVIU/2/0/1600w/canva-world-cancer-day-%28poster-%28landscape%29%29-PDyS48yc_hQ.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative; /* Ensure the floating button is positioned relative to the body */
+        }
+        nav {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1em;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 15px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #ffcc00;
+        }
+        .content {
+            text-align: center;
+            animation: fadeInUp 1s ease both;
+        }
+        h1 {
+            font-size: 3em;
+            margin: 20px 0;
+            color: black;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        .logout-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ff5733; /* Color of the button */
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .logout-btn:hover {
+            background-color: #c70039; /* Darker shade on hover */
+            transform: scale(1.1);
+        }
+        .logout-btn:active {
+            background-color: #900c3f; /* Even darker shade on click */
+        }
+    </style>
+</head>
+<body>
+    <nav class="animate__animated animate__fadeInDown">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'train' %}">Train</a></li>
+            <li><a href="{% url 'test' %}">Test</a></li>
+            <!-- <li><a href="{% url 'logout' %}">Logout</a></li> -->
+            {% if user.is_authenticated %}
+            <li>Hello, {{ user.username }}</li>
+            <!-- Display other content for logged-in users -->
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <p>You are not logged in.</p>
+                <a href="{% url 'login' %}">Login</a> | <a href="{% url 'signup' %}">Signup</a>
+            {% endif %}
+        </ul>
+    </nav>
+    <h1>Prediction Result</h1>
+    <img src="{{ uploaded_file_url }}" alt="Uploaded Image">
+    <p>SVM Prediction: {{ result_svc }}</p>
+    <p>kNN Prediction: {{ result_knn }}</p>
+    <p>Random Forest Prediction: {{ result_rf }}</p>
+    <p>Logistic Regression Prediction: {{ result_logistic }}</p> 
+    <h2>Model Accuracy Comparison</h2>
+    <img src="{{ accuracy_image }}" alt="Model Accuracy Comparison">
+</body>
+</html>

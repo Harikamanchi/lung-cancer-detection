@@ -1,0 +1,296 @@
+!<DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Test Image</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.min.css">
+        <style>
+            /* body {
+                margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(rgba(0, 0, 1, 0.637),rgba(0, 0, 1, 0.632)),url('https://cdn.pixabay.com/photo/2024/05/27/20/59/ai-generated-8792303_1280.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            overflow: hidden;
+
+            }
+            .login-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+    
+                justify-content: center;
+                height: 100vh;
+                padding: 20px;
+                animation: fadeIn 1s ease;
+            }
+            .upload-form {
+                background: rgba(243, 97, 29, 0.7);
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+                text-align: center;
+                max-width: 600px;
+                width: 100%;
+                animation: bounceIn 1s ease;
+            }
+            .upload-form h1 {
+                margin-bottom: 20px;
+                font-size: 2em;
+            }
+            .upload-form label {
+                display: block;
+                margin-bottom: 10px;
+                font-size: 1.1em;
+            }
+            .upload-form input[type="file"] {
+                margin: 10px 0;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                font-size: 1em;
+                background: #fff;
+                color: #333;
+            }
+            .upload-form button {
+                padding: 10px 20px;
+                background: #ff5733;
+                border: none;
+                border-radius: 5px;
+                color: #fff;
+                font-size: 1.1em;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+            }
+            .upload-form button:hover {
+                background: #c70039;
+            }
+            .image-container {
+                margin-top: 20px;
+                text-align: center;
+            }
+            .image-container img {
+                max-width: 100%;
+                border: 2px solid #fff;
+                border-radius: 5px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+                animation: fadeIn 2s ease;
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+            @keyframes bounceIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.5);
+                }
+                50% {
+                    opacity: 1;
+                    transform: scale(1.1);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            } */
+            body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(rgba(0, 0, 1, 0.637),rgba(0, 0, 1, 0.632)),url('https://cdn.pixabay.com/photo/2024/05/27/20/59/ai-generated-8792303_1280.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            overflow: hidden;
+        }
+        nav {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1em;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 15px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #ffcc00;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        #logout-bt{
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #ff5733;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        #logout-bt:hover{
+            background: #c70039;
+
+        }
+        .upload-form {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: bounceIn 1s ease;
+        }
+        .upload-form h1 {
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        .upload-form label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .upload-form input[type="file"] {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            background: #fff;
+            color: #333;
+        }
+        .upload-form button {
+            padding: 10px 20px;
+            background: #ff5733;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .upload-form button:hover {
+            background: #c70039;
+        }
+        .image-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 2s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes bounceIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        </style>
+    </head>
+    <body>
+        <nav class="animate__animated animate__fadeInDown">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'train' %}">Train</a></li>
+                <li><a href="{% url 'test' %}">Test</a></li>
+                {% if user.is_authenticated %}
+            <li >Hello, {{ user.username }}</li>
+            <!-- Display other content for logged-in users -->
+                <!-- <a href="{% url 'logout' %}">Logout</a> -->
+            {% else %}
+                <p>You are not logged in.</p>
+                <a href="{% url 'login' %}">Login</a> | <a href="{% url 'signup' %}">Signup</a>
+            {% endif %}
+            </ul>
+        </nav>
+    
+        <div class="container">
+            
+    
+            <div class="upload-form">
+                <h1>Test Image for Lung Cancer Detection</h1>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <label for="image">Select an Image:</label>
+                    <input type="file" name="image" id="image" accept="image/*" required>
+                    <br>
+                    <button type="submit">Upload and Predict</button>
+                </form>
+                {% if uploaded %}
+                    <div class="image-container">
+                        <!-- <img src="{{ uploaded }}" alt="Uploaded Image"> -->
+                   
+                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.min.js"></script>
+                    <script>
+                        Swal.fire({
+                            title: 'Prediction Result',
+                            text: 'Prediction: {{ prediction }}',
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        });
+                    </script>
+                {% endif %}
+                <a href="{% url 'logout' %}" class="logout-btn" title="Logout"><button id="logout-bt">Logout</button></a>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+
+    </body>
+    </html>
